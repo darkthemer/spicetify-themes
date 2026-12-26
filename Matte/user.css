@@ -147,13 +147,21 @@ form .main-topBar-searchBar:focus {
     /* remove main view padding */
     display: none;
 }
-.marketplace-header,
 .main-home-filterChipsContainer,
-.main-trackList-trackListHeader,
-.search-searchCategory-SearchCategory,
-.artist-artistDiscography-topBar {
-    /* fix home filter, track list header, search category, artist discography */
+.search-searchCategory-SearchCategory {
+    /* fix home filter, search category */
     top: -1px !important;
+    height: auto;
+}
+.marketplace-header,
+.main-trackList-trackListHeader,
+.artist-artistDiscography-topBar {
+    /* fix marketplace header, track list header, artist discography
+       on Spotify 1.2.95+: the scroll port starts at the window top
+       under the absolute 64px top bar, so these must stick 64px down
+       instead of -1px (which hides them under the top bar).
+       Matches Spotify's own artist discography topBar offset. */
+    top: 64px !important;
     height: auto;
 }
 .LVMjmN2CaPruPAo62RAY {
@@ -417,6 +425,11 @@ div[style*="background-color"] + div {
     --background-base: var(--spice-main) !important;
     background-color: var(--spice-main) !important;
     background-image: none !important;
+}
+/* fullscreen (cinema) header: transparent with a gradient overlay
+   in stock Spotify, so the cover art shows through underneath */
+.Root__cinema-view > div[style*="background-base"] {
+    background-color: transparent !important;
 }
 .main-topBar-overlay {
     background-color: transparent;
