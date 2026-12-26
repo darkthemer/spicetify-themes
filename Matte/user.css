@@ -219,6 +219,24 @@ form .main-topBar-searchBar:focus {
 .under-main-view > div > div {
     height: 100vh;
 }
+/* Spotify 1.2.95 entity headers: the photo/colour layers are now hashed
+   divs inside .before-scroll-node (photo layer is only 40vh tall), and
+   the container's stock height is 40vh. The 100vh above pushes the
+   title to the bottom of a full-screen-tall header, and the blanket
+   div[style*="background-base"] rule (below) paints the colour layer
+   solid var(--spice-main) over the photo, leaving only a thin strip
+   of the scaled photo visible. Restore the stock layout. */
+.main-view-container
+    .main-entityHeader-container.main-entityHeader-withBackgroundImage {
+    height: 40vh !important;
+}
+.before-scroll-node div[style*="background-base"] {
+    background-color: transparent !important;
+    background-image: linear-gradient(
+        transparent 0%,
+        rgba(0, 0, 0, 0.6) 100%
+    ) !important;
+}
 .main-entityHeader-withBackgroundImage .main-entityHeader-headerText {
     justify-content: center;
 }
