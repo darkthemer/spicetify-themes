@@ -147,13 +147,21 @@ form .main-topBar-searchBar:focus {
     /* remove main view padding */
     display: none;
 }
-.marketplace-header,
 .main-home-filterChipsContainer,
-.main-trackList-trackListHeader,
-.search-searchCategory-SearchCategory,
-.artist-artistDiscography-topBar {
-    /* fix home filter, track list header, search category, artist discography */
+.search-searchCategory-SearchCategory {
+    /* fix home filter, search category */
     top: -1px !important;
+    height: auto;
+}
+.marketplace-header,
+.main-trackList-trackListHeader,
+.artist-artistDiscography-topBar {
+    /* fix marketplace header, track list header, artist discography
+       on Spotify 1.2.95+: the scroll port starts at the window top
+       under the absolute 64px top bar, so these must stick 64px down
+       instead of -1px (which hides them under the top bar).
+       Matches Spotify's own artist discography topBar offset. */
+    top: 64px !important;
     height: auto;
 }
 .LVMjmN2CaPruPAo62RAY {
@@ -210,6 +218,24 @@ form .main-topBar-searchBar:focus {
 .main-entityHeader-background.main-entityHeader-overlay:after,
 .under-main-view > div > div {
     height: 100vh;
+}
+/* Spotify 1.2.95 entity headers: the photo/colour layers are now hashed
+   divs inside .before-scroll-node (photo layer is only 40vh tall), and
+   the container's stock height is 40vh. The 100vh above pushes the
+   title to the bottom of a full-screen-tall header, and the blanket
+   div[style*="background-base"] rule (below) paints the colour layer
+   solid var(--spice-main) over the photo, leaving only a thin strip
+   of the scaled photo visible. Restore the stock layout. */
+.main-view-container
+    .main-entityHeader-container.main-entityHeader-withBackgroundImage {
+    height: 40vh !important;
+}
+.before-scroll-node div[style*="background-base"] {
+    background-color: transparent !important;
+    background-image: linear-gradient(
+        transparent 0%,
+        rgba(0, 0, 0, 0.6) 100%
+    ) !important;
 }
 .main-entityHeader-withBackgroundImage .main-entityHeader-headerText {
     justify-content: center;
@@ -417,6 +443,11 @@ div[style*="background-color"] + div {
     --background-base: var(--spice-main) !important;
     background-color: var(--spice-main) !important;
     background-image: none !important;
+}
+/* fullscreen (cinema) header: transparent with a gradient overlay
+   in stock Spotify, so the cover art shows through underneath */
+.Root__cinema-view > div[style*="background-base"] {
+    background-color: transparent !important;
 }
 .main-topBar-overlay {
     background-color: transparent;
